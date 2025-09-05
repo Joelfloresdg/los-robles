@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Residencial Los Robles — Portal Vecinal</title>
+  <meta name="description" content="Portal de comunicación, finanzas, seguridad y participación de la colonia Residencial Los Robles." />
+  <style>
+    /* ====== Variables (colores y espaciamiento) ====== */
+    :root{
+      --verde: #2e7d32;
+      --verde-osc: #1b5e20;
+      --acento: #ffd166;
+      --bg: #f5f7fb;
+      --text: #2b2b2b;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.07);
+      --space: clamp(14px, 1vw + 10px, 22px);
+      --w: min(1100px, 92vw);
+    }
+
+    /* ====== Reset básico y tipografía ====== */
+    *,*::before,*::after{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height:1.6;
+    }
+    img{ max-width:100%; display:block; }
+
+    a{ color:inherit; text-decoration:none; }
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      border-radius: 999px;
+      background: var(--verde);
+      color:#fff; font-weight:700;
+      box-shadow: 0 6px 14px rgba(46,125,50,.25);
+      transition: transform .08s ease, background .2s ease;
+    }
+    .btn:hover{ background:var(--verde-osc); transform: translateY(-1px); }
+
+    /* ====== Header / Nav ====== */
+    header{
+      position: sticky; top:0; z-index:20;
+      backdrop-filter: blur(8px);
+      background: color-mix(in hsl, #ffffff 70%, transparent);
+      border-bottom: 1px solid #e9edf3;
+    }
+    .nav{
+      width: var(--w); margin: 0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800;
+      letter-spacing:.2px;
+    }
+    .brand .logo{
+      width:36px; height:36px; border-radius:10px;
+      background: radial-gradient(120% 120% at 20% 20%, #7ddf83, #2e7d32 60%, #0f3d15 100%);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.25);
+    }
+    nav ul{ list-style:none; display:flex; gap:18px; padding:0; margin:0; }
+    nav a{ padding:8px 12px; border-radius:10px; font-weight:600; color:#1f2937; }
+    nav a:is(:hover,:focus){ background:#eef5ef; color: var(--verde-osc); }
+
+    /* ====== Hero ====== */
+    .hero{
+      position: relative;
+      isolation:isolate;
+      background:
+        radial-gradient(1200px 400px at 50% -60px, #c8e6c9 0, transparent 70%),
+        linear-gradient(180deg, #ffffff, #f7faf8);
+      border-bottom: 1px solid #e9edf3;
+    }
+    .hero-wrap{
+      width: var(--w); margin: 0 auto; padding: clamp(28px, 5vw, 60px) 0;
+      display:grid; grid-template-columns: 1.1fr .9fr; gap: clamp(18px, 3vw, 40px);
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 12px; border-radius:999px; font-size:14px; font-weight:700;
+      background:#eef5ef; color: var(--verde-osc);
+    }
+    .hero h1{
+      margin:12px 0 8px; line-height:1.15;
+      font-size: clamp(28px, 3.2vw + 12px, 44px);
+      letter-spacing:-.3px;
+    }
+    .hero p{ color: var(--muted); margin: 0 0 18px; font-size: clamp(15px, .7vw + 12px, 18px); }
+    .hero .cta{ display:flex; gap:12px; flex-wrap:wrap; }
+
+    /* Ilustración */
+    .tile{
+      aspect-ratio: 16/11; border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, #2e7d32 0%, #3fa344 50%, #1b5e20 100%);
+      box-shadow: var(--shadow);
+      position: relative; overflow:hidden;
+    }
+    .leaf{
+      position:absolute; inset:auto auto 10% -10%;
+      width: 70%; height: 70%;
+      background: radial-gradient(closest-side, #ffffff33, #ffffff00 70%);
+      transform: rotate(-8deg);
+      filter: blur(6px);
+    }
+    .tile::after{
+      content:""; position:absolute; inset: 16px;
+      border-radius: 14px;
+      background: repeating-linear-gradient(135deg, #ffffff1f 0 14px, #ffffff05 14px 30px);
+      box-shadow: inset 0 0 0 1px #ffffff1f;
+    }
+
+    /* ====== Secciones ====== */
+    .section{ width: var(--w); margin: 0 auto; padding: clamp(24px, 4vw, 48px) 0; }
+    .section h2{
+      font-size: clamp(22px, 1.2vw + 18px, 30px);
+      margin: 0 0 12px;
+      color: var(--verde-osc);
+      letter-spacing:.2px;
+    }
+    .section .sub{ color: var(--muted); margin-bottom: 18px; }
+
+    /* ====== Tarjetas ====== */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(12px, 1.2vw, 18px);
+    }
+    .card{
+      grid-column: span 6;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: clamp(16px, 1.2vw + 10px, 22px);
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column; gap:8px; min-height: 160px;
+      border: 1px solid #eef1f6;
+      transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(46,125,50,.10);
+      border-color:#e3efe6;
+    }
+    .card .eyebrow{ font-weight:800; color:#111827; display:flex; gap:8px; align-items:center; }
+    .card p{ color: var(--muted); margin:0; }
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      background:#fff4d6; color:#7a5a00; font-weight:700; font-size:12px;
+      padding:6px 10px; border-radius:999px; width:max-content;
+    }
+    .card .actions{ margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; }
+
+    /* ====== Noticias ====== */
+    .news{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .news-item{
+      grid-column: span 12;
+      background:#ffffff;
+      border:1px solid #eef1f6;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .bullet{ width:10px; height:10px; border-radius:50%; background: var(--verde); }
+    .date{ font-size:13px; color:#6b7280; margin-left:auto; }
+
+    /* ====== Footer ====== */
+    footer{
+      margin-top: 40px;
+      border-top:1px solid #e9edf3;
+      background: #ffffff;
+    }
+    .footer-wrap{
+      width: var(--w); margin: 0 auto; padding: 18px 0;
+      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      font-size:14px; color:#6b7280;
+    }
+
+    /* ====== Responsivo ====== */
+    @media (max-width: 900px){
+      .hero-wrap{ grid-template-columns: 1fr; }
+      .card{ grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Residencial Los Robles</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section id="inicio" class="hero">
+    <div class="hero-wrap">
+      <div>
+        <span class="kicker">🌳 Comunidad Los Robles</span>
+        <h1>Información clara, coordinación rápida y participación vecinal.</h1>
+        <p>
+          Un portal sencillo para comunicar avisos, organizar pagos de cuotas, reportar incidencias
+          y promover actividades de la comunidad.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#servicios">Ver servicios</a>
+          <a class="btn" style="background:#111827" href="#noticias">Últimas noticias</a>
+        </div>
+      </div>
+      <div class="tile" aria-hidden="true">
+        <div class="leaf"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Servicios (tarjetas) ===== -->
+  <section id="servicios" class="section">
+    <h2>Servicios principales</h2>
+    <p class="sub">Cuatro pilares para la gestión vecinal: comunicación, finanzas, seguridad y participación.</p>
+
+    <div class="grid">
+      <!-- Comunicación -->
+      <article class="card" aria-labelledby="card-com">
+        <div class="eyebrow" id="card-com">💬 Comunicación</div>
+        <p>Publica avisos, agenda reuniones y comparte documentos importantes con los vecinos.</p>
+        <div class="actions">
+          <span class="tag">NUEVO</span>
+          <a class="btn" href="#noticias">Tablón vecinal</a>
+        </div>
+      </article>
+
+      <!-- Finanzas -->
+      <article class="card" aria-labelledby="card-fin">
+        <div class="eyebrow" id="card-fin">💳 Finanzas</div>
+        <p>Consulta cuotas, fechas de pago y estados de cuenta comunitarios de manera transparente.</p>
+        <div class="actions">
+          <a class="btn" href="#">Calendario de cuotas</a>
+          <a class="btn" href="#">Estado de cuenta</a>
+        </div>
+      </article>
+
+      <!-- Seguridad -->
+      <article class="card" aria-labelledby="card-seg">
+        <div class="eyebrow" id="card-seg">🛡️ Seguridad</div>
+        <p>Reporta incidencias, coordina rondines y revisa recomendaciones para tu zona.</p>
+        <div class="actions">
+          <a class="btn" href="#">Reportar incidencia</a>
+        </div>
+      </article>
+
+      <!-- Participación -->
+      <article class="card" aria-labelledby="card-par">
+        <div class="eyebrow" id="card-par">🤝 Participación</div>
+        <p>Propón actividades, vota encuestas y súmate a comités o proyectos comunitarios.</p>
+        <div class="actions">
+          <a class="btn" href="#">Ver encuestas</a>
+          <a class="btn" href="#">Proponer actividad</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Noticias ===== -->
+  <section id="noticias" class="section">
+    <h2>Últimas noticias</h2>
+    <p class="sub">Actualizaciones rápidas para mantenerte al día.</p>
+
+    <div class="news" role="list">
+      <div class="news-item" role="listitem">
+        <span class="bullet" aria-hidden="true"></span>
+        <div>Reunión vecinal el sábado 6:00 PM — Salón de usos múltiples.</div>
+        <time class="date" datetime="2025-09-10">10 Sep 2025</time>
+      </div>
+      <div class="news-item" role="listitem">
+        <span class="bullet" aria-hidden="true"></span>
+        <div>Mantenimiento de áreas verdes el 15 de septiembre.</div>
+        <time class="date" datetime="2025-09-15">15 Sep 2025</time>
+      </div>
+      <div class="news-item" role="listitem">
+        <span class="bullet" aria-hidden="true"></span>
+        <div>Se abre convocatoria para el Comité de Seguridad 2025–2026.</div>
+        <time class="date" datetime="2025-09-20">20 Sep 2025</time>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacto ===== -->
+  <section id="contacto" class="section">
+    <h2>Contacto</h2>
+    <p class="sub">¿Dudas o sugerencias? Escríbenos.</p>
+
+    <div class="grid">
+      <div class="card" style="grid-column: span 12;">
+        <p><strong>Correo:</strong> comite@losrobles.mx</p>
+        <p><strong>Horario de respuesta:</strong> L–V 9:00–18:00</p>
+        <p style="margin-top:6px; color:#374151">*Este es un sitio demostrativo. Sustituye los enlaces y datos por los reales de tu comité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-wrap">
+      <span>© 2025 Residencial Los Robles</span>
+      <span>Hecho por Joel Flores · Deploy en GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
